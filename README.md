@@ -65,13 +65,12 @@ Untuk mengubah warna aksen, cukup ubah `--accent`, `--accent-soft`, dan
 
 ## Deployment
 
-Situs berjalan sebagai service systemd di belakang reverse proxy, memakai
-output `standalone` Next.js agar bundel runtime tetap minimal.
+Situs berjalan sebagai container Docker di VPS Athera, di belakang Traefik.
+Image dibangun oleh GitHub Actions (`.github/workflows/deploy.yml`) dan
+di-deploy lewat `athera-deploy website <tag>`: branch `staging` → staging, tag
+`v*` → produksi (perlu persetujuan). Runtime di server: `deploy/website/`.
 
-Proses build dan pemasangan dijalankan oleh skrip `athera-web-deploy` di server.
-Perlu diperhatikan: `.next/static` dan `public/` **tidak** ikut ke dalam
-direktori `standalone` secara otomatis dan harus disalin terpisah — kalau
-terlewat, situs akan tampil tanpa CSS.
+Semua perintah ada di `Makefile` (`make setup | dev | lint | test | build | up | down`).
 
 ## Catatan untuk AI coding agent
 

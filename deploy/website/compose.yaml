@@ -1,0 +1,21 @@
+# Athera website (athera-digital.com + www). Runtime dir /srv/athera/internal/website (install.sh).
+# Deployed by `athera-deploy website <tag>`; routed by athera-infra platform/proxy/dynamic/website.yml
+# to alias athera-website. app.env holds the contact-form settings (.env.example), no secrets.
+name: website
+
+services:
+  web:
+    image: ghcr.io/athera-digital/athera-digital-website:${IMAGE_TAG:?set IMAGE_TAG}
+    restart: unless-stopped
+    env_file: ./app.env
+    networks:
+      proxy:
+        aliases: [athera-website]
+    mem_limit: 512m
+    read_only: true
+    tmpfs:
+      - /tmp
+
+networks:
+  proxy:
+    external: true
