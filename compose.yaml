@@ -1,0 +1,9 @@
+# Local run of the production image (make up). VPS runtime: deploy/website/compose.yaml.
+services:
+  web:
+    image: ${IMAGE:-ghcr.io/athera-digital/athera-digital-website}:${TAG:-dev}
+    env_file:
+      - path: .env
+        required: false
+    ports:
+      - "127.0.0.1:3000:3000"
