@@ -19,7 +19,7 @@ Next.js 16 (App Router, `output: "standalone"`) · React 19 · TypeScript · Tai
 
 ## Folder map
 - `src/app/` — routes; `kontak/actions.ts` = contact form server action
-- `src/lib/` — `site.ts` (all copy), `products.ts`, `onboarding.ts` (Odoo intake), `rate-limit.ts`
+- `src/lib/` — `site.ts` (all copy), `products.ts`, `onboarding.ts` (Athera ERP lead intake), `rate-limit.ts`
 - `deploy/website/` — VPS runtime: compose, install.sh
 - `docs/` — PROGRESS, DECISIONS, ARCHITECTURE
 

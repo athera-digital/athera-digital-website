@@ -1,76 +1,58 @@
 import { request as httpRequest } from "node:http";
 
 /**
- * Pengiriman formulir pendaftaran ke endpoint intake Odoo.
+ * Pengiriman formulir pendaftaran ke Athera ERP sebagai lead CRM.
  *
- * Endpoint-nya milik modul `custom_onboarding_journey` pada database tenant
- * yang dikonfigurasi (`POST /onboarding/public/intake`, `type="json"`, auth
- * publik, tanpa CSRF). Ia menyimpan payload apa adanya sebagai
- * `onboarding.public.submission`, lalu operator mempromosikannya menjadi
- * journey dari konsol admin.
+ * Endpoint-nya milik modul `athera_lead_intake` di Athera ERP
+ * (`POST /athera/lead/intake`, JSON-RPC). Ia hanya menerima permintaan yang
+ * membawa kunci bersama di header `X-Athera-Intake-Key`, lalu membuat
+ * `crm.lead` bertipe lead.
  *
- * Dipanggil dari server, bukan dari browser: alamat Odoo tidak pernah muncul di
- * halaman, dan IP asli pengunjung bisa diteruskan lewat X-Forwarded-For — Odoo
- * berjalan dengan `proxy_mode = True` dan memakai IP itu untuk batas kiriman
- * per jam per IP.
+ * Dipanggil dari server, bukan dari browser: kuncinya tidak pernah muncul di
+ * halaman. Website dan ERP sama-sama ada di jaringan Docker `proxy`, jadi
+ * permintaan langsung menuju alias `athera-erp:8069` tanpa lewat internet.
  *
- * Memakai `node:http`, BUKAN `fetch`. Odoo memilih database dari label pertama
- * header Host (`dbfilter = ^%d$`), sedangkan fetch bawaan Node (undici) menimpa
- * Host dengan alamat tujuan, sehingga permintaan berakhir sebagai "No database
- * is selected". Header `X-Odoo-Database` juga tidak menolong: dbfilter tetap
- * menyaringnya. Jangan menggantinya kembali ke fetch.
+ * Memakai `node:http`, BUKAN `fetch`: fetch bawaan Node (undici) menimpa header
+ * Host dengan alamat tujuan, padahal Odoo menyusun URL dari Host itu. Jangan
+ * menggantinya kembali ke fetch.
  *
- * ## Konfigurasi
+ * ## Konfigurasi (app.env, tidak di repositori karena repositorinya publik)
  *
- * Alamat tujuan TIDAK ditulis di kode karena repositori ini publik. Semuanya
- * datang dari environment, dan `ONBOARDING_INTAKE_HOST` wajib ada — tanpa itu
- * pengiriman ditolak di tempat, bukan diam-diam mengarah ke tujuan yang salah.
- *
- *   ONBOARDING_INTAKE_HOST       `<database>.<domain>` untuk header Host. WAJIB.
- *   ONBOARDING_INTAKE_HOSTNAME   alamat yang dihubungi (default 127.0.0.1)
+ *   ONBOARDING_INTAKE_KEY        kunci bersama, sama dengan parameter sistem
+ *                                ERP `athera_lead_intake.key`. WAJIB.
+ *   ONBOARDING_INTAKE_HOSTNAME   alamat yang dihubungi (default athera-erp)
  *   ONBOARDING_INTAKE_PORT       porta Odoo (default 8069)
- *   ONBOARDING_INTAKE_PATH       rute intake (default /onboarding/public/intake)
- *
- * Di server ini nilainya dipasok lewat drop-in systemd
- * `/etc/systemd/system/athera-web.service.d/onboarding.conf`, sehingga tidak
- * ikut ter-deploy dari repositori.
+ *   ONBOARDING_INTAKE_HOST       header Host (default erp.athera-digital.com)
+ *   ONBOARDING_INTAKE_PATH       rute intake (default /athera/lead/intake)
  */
 
-const INTAKE_HOSTNAME = process.env.ONBOARDING_INTAKE_HOSTNAME ?? "127.0.0.1";
+const INTAKE_HOSTNAME = process.env.ONBOARDING_INTAKE_HOSTNAME ?? "athera-erp";
 const INTAKE_PORT = Number(process.env.ONBOARDING_INTAKE_PORT ?? "8069");
-const INTAKE_PATH =
-  process.env.ONBOARDING_INTAKE_PATH ?? "/onboarding/public/intake";
-/** `<database>.<domain>` — bukan sekadar domain, dan tanpa nilai bawaan. */
-const INTAKE_HOST_HEADER = process.env.ONBOARDING_INTAKE_HOST ?? "";
+const INTAKE_HOST_HEADER = process.env.ONBOARDING_INTAKE_HOST ?? "erp.athera-digital.com";
+const INTAKE_PATH = process.env.ONBOARDING_INTAKE_PATH ?? "/athera/lead/intake";
+const INTAKE_KEY = process.env.ONBOARDING_INTAKE_KEY ?? "";
 
 const TIMEOUT_MS = 10_000;
 
 export type IntakeResult =
   | { ok: true; token: string | null }
-  | { ok: false; reason: "rate_limited" | "rejected" | "unreachable" };
+  | { ok: false; reason: "rejected" | "unreachable" };
 
-function post(body: string, clientIp: string | null) {
+function post(body: string) {
   return new Promise<{ status: number; text: string }>((resolve, reject) => {
-    const headers: Record<string, string> = {
-      Host: INTAKE_HOST_HEADER,
-      "Content-Type": "application/json",
-      "Content-Length": String(Buffer.byteLength(body)),
-      "X-Forwarded-Proto": "https",
-      // WAJIB ikut dikirim. Odoo hanya memasang ProxyFix ketika X-Forwarded-Host
-      // ada; tanpa header ini X-Forwarded-For diabaikan, seluruh pengunjung
-      // terbaca sebagai satu alamat yang sama, dan batas "per IP" di sisi Odoo
-      // berubah menjadi batas global yang menutup formulir untuk semua orang.
-      "X-Forwarded-Host": INTAKE_HOST_HEADER,
-    };
-    if (clientIp) headers["X-Forwarded-For"] = clientIp;
-
     const req = httpRequest(
       {
         hostname: INTAKE_HOSTNAME,
         port: INTAKE_PORT,
         path: INTAKE_PATH,
         method: "POST",
-        headers,
+        headers: {
+          Host: INTAKE_HOST_HEADER,
+          "Content-Type": "application/json",
+          "Content-Length": String(Buffer.byteLength(body)),
+          "X-Forwarded-Proto": "https",
+          "X-Athera-Intake-Key": INTAKE_KEY,
+        },
       },
       (res) => {
         const chunks: Buffer[] = [];
@@ -92,13 +74,12 @@ function post(body: string, clientIp: string | null) {
 
 export async function submitOnboarding(
   payload: Record<string, unknown>,
-  clientIp: string | null,
 ): Promise<IntakeResult> {
-  if (!INTAKE_HOST_HEADER) {
+  if (!INTAKE_KEY) {
     // Sengaja berisik: formulir yang diam-diam membuang kiriman jauh lebih
     // merugikan daripada formulir yang jelas-jelas melapor gagal.
     console.error(
-      "[onboarding] ONBOARDING_INTAKE_HOST belum diisi; pendaftaran tidak dikirim ke mana pun.",
+      "[onboarding] ONBOARDING_INTAKE_KEY belum diisi; pendaftaran tidak dikirim ke mana pun.",
     );
     return { ok: false, reason: "unreachable" };
   }
@@ -108,7 +89,7 @@ export async function submitOnboarding(
 
   let response: { status: number; text: string };
   try {
-    response = await post(body, clientIp);
+    response = await post(body);
   } catch {
     return { ok: false, reason: "unreachable" };
   }
@@ -123,12 +104,12 @@ export async function submitOnboarding(
   }
 
   // Odoo membungkus pengecualian di `error`; controller sendiri melaporkan
-  // penolakan lunak di dalam `result.error`.
+  // penolakan (`forbidden`, `invalid`) di dalam `result.error`.
   if (parsed.error) return { ok: false, reason: "unreachable" };
+  if (parsed.result?.error) {
+    console.error(`[onboarding] ERP menolak kiriman: ${parsed.result.error}`);
+    return { ok: false, reason: "rejected" };
+  }
 
-  const result = parsed.result;
-  if (result?.error === "rate_limited") return { ok: false, reason: "rate_limited" };
-  if (result?.error) return { ok: false, reason: "rejected" };
-
-  return { ok: true, token: result?.token ?? null };
+  return { ok: true, token: parsed.result?.token ?? null };
 }
