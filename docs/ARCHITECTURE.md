@@ -10,4 +10,4 @@ visitor → Cloudflare (proxied) → Traefik (VPS, wildcard cert, security-heade
 - Rate limit for the form is in memory (one process, 5/hour/IP, resets on restart); Odoo applies its own limit.
 - Image: `ghcr.io/athera-digital/athera-digital-website:<tag>`, built by `deploy.yml`, pulled by
   `athera-deploy website <tag>` into `/srv/athera/internal/website` (`deploy/website/compose.yaml`).
-- Routing: `athera-infra/platform/proxy/dynamic/website.yml` (apex serves, `www` → 301 to apex).
+- Routing: `athera-infra/platform/proxy/dynamic/website.yml` (apex serves, `www` → permanent redirect (308) to apex).
