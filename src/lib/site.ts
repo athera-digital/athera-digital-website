@@ -249,8 +249,8 @@ export const contact = {
 /**
  * Formulir pendaftaran di halaman kontak.
  *
- * Kiriman mendarat di modul onboarding Odoo sebagai `onboarding.public.submission`,
- * lalu dipromosikan menjadi journey oleh operator dari konsol admin.
+ * Kiriman mendarat di Athera ERP sebagai lead CRM (modul `athera_lead_intake`),
+ * lalu ditindaklanjuti tim dari menu CRM.
  */
 export const registration = {
   eyebrow: "Pendaftaran",

@@ -26,14 +26,20 @@ function clean(value: FormDataEntryValue | null, limit: number) {
 }
 
 /**
- * Alamat asli pengunjung, dipakai Odoo untuk batas 5 kiriman per jam per IP.
- * Caddy menaruhnya di X-Forwarded-For; entri paling kiri adalah kliennya.
+ * Alamat asli pengunjung, untuk batas 5 kiriman per jam per IP.
+ *
+ * Jalurnya Cloudflare → Traefik → situs ini. Cloudflare menambahkan IP klien di
+ * ujung X-Forwarded-For (entri di kirinya bisa dipalsukan pengirim), lalu
+ * Traefik — yang hanya memercayai rentang IP Cloudflare — menambahkan IP
+ * Cloudflare. Jadi klien adalah entri kedua dari kanan. Permintaan yang tidak
+ * lewat Cloudflare dibersihkan Traefik sehingga hanya berisi satu entri: IP
+ * pengirimnya sendiri.
  */
 async function clientIp() {
-  const h = await headers();
-  const forwarded = h.get("x-forwarded-for");
-  if (forwarded) return forwarded.split(",")[0]?.trim() || null;
-  return h.get("x-real-ip");
+  const forwarded = (await headers()).get("x-forwarded-for");
+  if (!forwarded) return null;
+  const hops = forwarded.split(",").map((hop) => hop.trim()).filter(Boolean);
+  return hops.length >= 2 ? hops[hops.length - 2] : (hops[0] ?? null);
 }
 
 export async function daftar(formData: FormData) {
@@ -66,22 +72,15 @@ export async function daftar(formData: FormData) {
   const ip = await clientIp();
   if (!rateLimit(ip)) redirect("/kontak?f=batas#daftar");
 
-  const result = await submitOnboarding(
-    {
-      ...values,
-      // Odoo memakai `partner_email` saat mempromosikan kiriman menjadi journey,
-      // dan `contact_email` saat menyusun profil perusahaan. Kirim keduanya.
-      partner_email: values.contact_email,
-      consent_given: true,
-      consent_text:
-        "Persetujuan pemrosesan data untuk menanggapi permintaan, diberikan lewat formulir publik.",
-      source: "athera-digital.com/kontak",
-      locale: "id-ID",
-    },
-    ip,
-  );
+  const result = await submitOnboarding({
+    ...values,
+    consent_given: true,
+    consent_text:
+      "Persetujuan pemrosesan data untuk menanggapi permintaan, diberikan lewat formulir publik.",
+    source: "athera-digital.com/kontak",
+    locale: "id-ID",
+  });
 
   if (result.ok) redirect("/kontak/terkirim");
-  if (result.reason === "rate_limited") redirect("/kontak?f=batas#daftar");
   redirect("/kontak?f=gagal#daftar");
 }
