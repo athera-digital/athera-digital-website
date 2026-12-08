@@ -27,9 +27,11 @@ export default function Home() {
         <Backdrop />
         <div className="mx-auto grid w-full max-w-6xl gap-14 px-6 py-20 sm:py-28 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-10">
           <div>
-            <Eyebrow>{hero.eyebrow}</Eyebrow>
-            <h1 className="mt-6 text-4xl font-semibold leading-[1.08] tracking-tight text-balance sm:text-5xl lg:text-6xl">
-              {hero.title}
+            <div className="ath-pop">
+              <Eyebrow>{hero.eyebrow}</Eyebrow>
+            </div>
+            <h1 className="ath-pop mt-6 text-4xl font-semibold leading-[1.08] tracking-tight text-balance sm:text-5xl lg:text-6xl">
+              {hero.title} <span className="text-brand">{hero.titleAccent}</span>
             </h1>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
               {hero.description}
@@ -38,13 +40,13 @@ export default function Home() {
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <Link
                 href={hero.primaryCta.href}
-                className="ath-sheen overflow-hidden rounded-full bg-accent px-7 py-3.5 text-center text-sm font-medium text-accent-contrast transition-opacity hover:opacity-90"
+                className="btn-clay"
               >
                 {hero.primaryCta.label}
               </Link>
               <Link
                 href={hero.secondaryCta.href}
-                className="rounded-full border border-border px-7 py-3.5 text-center text-sm font-medium transition-colors hover:border-accent/50 hover:text-accent"
+                className="btn-soft"
               >
                 {hero.secondaryCta.label}
               </Link>
@@ -59,7 +61,9 @@ export default function Home() {
             </p>
           </div>
 
-          <FlowDiagram className="w-full" />
+          <div className="ath-pop clay relative rounded-[2rem] p-4 sm:p-6" style={{ animationDelay: "0.15s" }}>
+            <FlowDiagram className="w-full" />
+          </div>
         </div>
       </section>
 
@@ -72,11 +76,11 @@ export default function Home() {
           <p className="font-mono text-xs text-muted">{proof.note}</p>
         </div>
 
-        <dl className="ath-reveal mt-10 grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
+        <dl className="ath-reveal mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {proof.items.map((item) => (
             <div
               key={item.label}
-              className="flex flex-col-reverse bg-surface-raised px-6 py-8"
+              className="clay clay-hover flex flex-col-reverse rounded-3xl px-6 py-8"
             >
               <dt className="mt-2 text-sm text-muted">{item.label}</dt>
               <dd className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
@@ -118,7 +122,7 @@ export default function Home() {
             <a
               key={item.href}
               href={item.href}
-              className="inline-flex flex-col rounded-2xl border border-border bg-surface-raised px-6 py-4 transition-colors hover:border-accent/40"
+              className="inline-flex flex-col clay clay-hover rounded-3xl px-6 py-4"
             >
               <span className="font-medium text-accent">{item.label}</span>
               <span className="text-sm text-muted">{item.note}</span>
@@ -126,7 +130,7 @@ export default function Home() {
           ))}
           <form
             action="/buka-odoo"
-            className="inline-flex flex-col gap-2 rounded-2xl border border-border bg-surface-raised px-6 py-4"
+            className="inline-flex flex-col gap-2 clay rounded-3xl px-6 py-4"
           >
             <label htmlFor="odoo-slug" className="font-medium text-accent">
               {appShortcuts.odoo.label}
@@ -140,10 +144,10 @@ export default function Home() {
                 autoCapitalize="none"
                 spellCheck={false}
                 placeholder={appShortcuts.odoo.placeholder}
-                className="w-40 rounded-lg border border-border bg-transparent px-2 py-1"
+                className="clay-inset w-40 rounded-xl px-3 py-1.5"
               />
               <span className="text-muted">{appShortcuts.odoo.domain}</span>
-              <button type="submit" className="rounded-lg border border-border px-3 py-1 hover:border-accent/40">
+              <button type="submit" className="btn-clay btn-sm">
                 {appShortcuts.odoo.submit}
               </button>
             </div>
@@ -205,9 +209,9 @@ export default function Home() {
             </Link>
           </div>
 
-          <ul className="ath-reveal grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2">
+          <ul className="ath-reveal grid gap-5 sm:grid-cols-2">
             {compliance.numbers.map((item) => (
-              <li key={item.label} className="bg-surface-raised px-6 py-7">
+              <li key={item.label} className="clay clay-hover rounded-3xl px-6 py-7">
                 <p className="text-3xl font-semibold tracking-tight">{item.value}</p>
                 <p className="mt-1.5 text-sm text-muted">{item.label}</p>
               </li>

@@ -18,13 +18,13 @@ export default function NotFound() {
         <div className="mt-9 flex flex-col gap-3 sm:flex-row">
           <Link
             href="/"
-            className="ath-sheen overflow-hidden rounded-full bg-accent px-7 py-3.5 text-center text-sm font-medium text-accent-contrast transition-opacity hover:opacity-90"
+            className="btn-clay"
           >
             Kembali ke beranda
           </Link>
           <Link
             href="/produk"
-            className="rounded-full border border-border px-7 py-3.5 text-center text-sm font-medium transition-colors hover:border-accent/50 hover:text-accent"
+            className="btn-soft"
           >
             Lihat produk
           </Link>

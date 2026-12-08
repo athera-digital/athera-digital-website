@@ -72,13 +72,13 @@ export default async function ProductPage(props: PageProps<"/produk/[slug]">) {
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <Link
                 href="/kontak"
-                className="ath-sheen overflow-hidden rounded-full bg-accent px-7 py-3.5 text-center text-sm font-medium text-accent-contrast transition-opacity hover:opacity-90"
+                className="btn-clay"
               >
                 {preview ? "Ajukan akses pratinjau" : "Diskusikan penerapannya"}
               </Link>
               <Link
                 href="/produk"
-                className="rounded-full border border-border px-7 py-3.5 text-center text-sm font-medium transition-colors hover:border-accent/50 hover:text-accent"
+                className="btn-soft"
               >
                 Lihat produk lain
               </Link>
@@ -98,11 +98,11 @@ export default async function ProductPage(props: PageProps<"/produk/[slug]">) {
         <h2 className="ath-reveal text-sm font-semibold uppercase tracking-wider text-muted">
           Yang sudah terukur
         </h2>
-        <dl className="ath-reveal mt-8 grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
+        <dl className="ath-reveal mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {product.evidence.map((item) => (
             <div
               key={item.label}
-              className="flex flex-col bg-surface-raised px-6 py-8"
+              className="clay clay-hover flex flex-col rounded-3xl px-6 py-8"
             >
               <dt className="order-2 mt-2 text-sm font-medium text-foreground">
                 {item.label}
@@ -184,9 +184,9 @@ export default async function ProductPage(props: PageProps<"/produk/[slug]">) {
       {/* FAQ */}
       <Section>
         <SectionHeading eyebrow="Pertanyaan" title="Yang paling sering ditanyakan" />
-        <div className="ath-reveal mt-12 divide-y divide-border overflow-hidden rounded-2xl border border-border">
+        <div className="ath-reveal mt-12 space-y-4">
           {product.faq.map((item) => (
-            <details key={item.q} className="group bg-surface-raised">
+            <details key={item.q} className="clay clay-hover group rounded-3xl">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-6 px-6 py-5 text-base font-medium marker:content-none hover:text-accent">
                 {item.q}
                 <span

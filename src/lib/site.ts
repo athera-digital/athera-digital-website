@@ -18,7 +18,8 @@ export const company = {
 
 export const hero = {
   eyebrow: "ERP · Analitik · Otomasi",
-  title: "Satu platform, tiga produk, di atas data Anda sendiri",
+  title: "Satu platform, tiga produk,",
+  titleAccent: "di atas data Anda sendiri",
   description:
     "Kami membangun dan merawat tulang punggung operasional perusahaan: ERP yang mencerminkan proses Anda, dasbor yang angkanya bisa dipertanggungjawabkan, dan asisten yang menjawab dari data Anda — tanpa memindahkannya ke tempat lain.",
   primaryCta: { label: "Lihat produk", href: "/produk" },

@@ -1,39 +1,33 @@
+import Image from "next/image";
 import { company } from "@/lib/site";
 
 /**
- * Logo: segi enam bergaris ganda dengan simpul yang berdenyut pelan.
- * Denyutnya dimatikan otomatis pada `prefers-reduced-motion`.
+ * Logo resmi Athera: simbol (tiga figur + orbit) dan tulisan "ATHERA".
+ * Gambar berasal dari logo master (latar sudah dibuang menjadi transparan),
+ * disimpan di `public/brand/`. `unoptimized`: berkas sudah WebP berukuran pas,
+ * jadi tidak perlu image optimizer di server.
  */
 export function Wordmark({ className = "" }: { className?: string }) {
   return (
-    <span className={`flex items-center gap-2.5 ${className}`}>
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 32 32"
-        className="size-8 shrink-0"
-        fill="none"
-      >
-        <defs>
-          <linearGradient id="ath-mark" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="var(--accent)" />
-            <stop offset="100%" stopColor="var(--accent-3)" />
-          </linearGradient>
-        </defs>
-        <path
-          d="M16 2.6 27.6 9.3v13.4L16 29.4 4.4 22.7V9.3z"
-          stroke="url(#ath-mark)"
-          strokeWidth="1.6"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M16 8.4 21.8 22h-2.6l-1.2-3h-4l-1.2 3h-2.6z"
-          fill="url(#ath-mark)"
-        />
-        <circle className="ath-pulse" cx="16" cy="2.6" r="1.8" fill="var(--accent)" />
-      </svg>
-      <span className="text-base font-semibold tracking-tight">
-        {company.shortName}
-      </span>
+    <span className={`group/logo flex items-center gap-2.5 ${className}`}>
+      <Image
+        src="/brand/athera-mark-192.webp"
+        alt=""
+        width={192}
+        height={116}
+        priority
+        unoptimized
+        className="h-9 w-auto shrink-0 drop-shadow-[0_4px_14px_rgb(137_79_254/0.45)] transition-transform duration-500 ease-[var(--ease-spring)] group-hover/logo:-rotate-3 group-hover/logo:scale-110"
+      />
+      <Image
+        src="/brand/athera-wordmark-480.webp"
+        alt={company.shortName}
+        width={480}
+        height={52}
+        priority
+        unoptimized
+        className="h-3.5 w-auto"
+      />
     </span>
   );
 }

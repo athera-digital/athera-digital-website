@@ -26,9 +26,9 @@ export default function KepatuhanPage() {
             {compliance.description}
           </p>
 
-          <ul className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {compliance.numbers.map((item) => (
-              <li key={item.label} className="bg-surface-raised px-6 py-7">
+              <li key={item.label} className="clay clay-hover rounded-3xl px-6 py-7">
                 <p className="text-3xl font-semibold tracking-tight">{item.value}</p>
                 <p className="mt-1.5 text-sm text-muted">{item.label}</p>
               </li>

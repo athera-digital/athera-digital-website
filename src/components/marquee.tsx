@@ -17,7 +17,7 @@ export function Marquee({ items }: { items: string[] }) {
             {items.map((item) => (
               <li
                 key={item}
-                className="rounded-full border border-border bg-surface-raised px-4 py-2 font-mono text-xs text-muted"
+                className="clay-chip px-4 py-2 font-mono text-xs text-muted"
               >
                 {item}
               </li>

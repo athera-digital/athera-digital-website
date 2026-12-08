@@ -31,14 +31,14 @@ export function SiteHeader() {
 
         <Link
           href="/kontak"
-          className="ath-sheen hidden overflow-hidden rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-accent-contrast transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent md:inline-block"
+          className="btn-clay btn-sm hidden md:inline-flex"
         >
           Hubungi kami
         </Link>
 
         <details className="group relative md:hidden">
           <summary
-            className="flex cursor-pointer list-none items-center gap-2 rounded-md border border-border px-3 py-2 text-sm marker:content-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="btn-soft btn-sm list-none marker:content-none"
             aria-label="Buka menu"
           >
             <span
@@ -51,7 +51,7 @@ export function SiteHeader() {
             </span>
             Menu
           </summary>
-          <ul className="absolute right-0 mt-2 w-60 rounded-xl border border-border bg-surface-raised p-2 shadow-2xl shadow-black/50">
+          <ul className="absolute right-0 mt-2 w-60 clay rounded-2xl p-2">
             {nav.map((item) => (
               <li key={item.href}>
                 <Link

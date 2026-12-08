@@ -2,7 +2,7 @@ import { daftar, type FormFeedback } from "@/app/kontak/actions";
 import { company, registration } from "@/lib/site";
 
 const fieldClass =
-  "w-full rounded-xl border border-border bg-surface px-4 py-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted/70 focus:border-accent/60 focus:ring-2 focus:ring-accent/20";
+  "clay-inset w-full rounded-2xl px-4 py-3 text-sm text-foreground placeholder:text-muted/70";
 
 const feedbackMessage: Record<FormFeedback, string> = {
   lengkapi: "Nama perusahaan, nama Anda, email, dan persetujuan pemrosesan data wajib diisi.",
@@ -63,7 +63,7 @@ export function RegistrationForm({ feedback }: { feedback?: FormFeedback }) {
     <form
       id="daftar-form"
       action={daftar}
-      className="rounded-2xl border border-border bg-surface-raised p-6 sm:p-8"
+      className="clay rounded-3xl p-6 sm:p-8"
     >
       {feedback ? (
         <p
@@ -220,7 +220,7 @@ export function RegistrationForm({ feedback }: { feedback?: FormFeedback }) {
       <div className="mt-7 flex flex-col gap-4 sm:flex-row sm:items-center">
         <button
           type="submit"
-          className="ath-sheen overflow-hidden rounded-full bg-accent px-7 py-3.5 text-sm font-medium text-accent-contrast transition-opacity hover:opacity-90"
+          className="btn-clay"
         >
           Kirim pendaftaran
         </button>

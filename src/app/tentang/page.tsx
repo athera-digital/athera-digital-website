@@ -55,9 +55,9 @@ export default function TentangPage() {
           title="Angka yang kami pakai untuk menilai diri sendiri"
           description={proof.note}
         />
-        <dl className="ath-reveal mt-12 grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
+        <dl className="ath-reveal mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {proof.items.map((item) => (
-            <div key={item.label} className="flex flex-col-reverse bg-surface-raised px-6 py-8">
+            <div key={item.label} className="clay clay-hover flex flex-col-reverse rounded-3xl px-6 py-8">
               <dt className="mt-2 text-sm text-muted">{item.label}</dt>
               <dd className="text-3xl font-semibold tracking-tight">
                 {item.value.toLocaleString("id-ID", {
