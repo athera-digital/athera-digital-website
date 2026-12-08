@@ -124,6 +124,31 @@ export default function Home() {
               <span className="text-sm text-muted">{item.note}</span>
             </a>
           ))}
+          <form
+            action="/buka-odoo"
+            className="inline-flex flex-col gap-2 rounded-2xl border border-border bg-surface-raised px-6 py-4"
+          >
+            <label htmlFor="odoo-slug" className="font-medium text-accent">
+              {appShortcuts.odoo.label}
+            </label>
+            <div className="flex items-center gap-2 text-sm">
+              <input
+                id="odoo-slug"
+                name="slug"
+                required
+                pattern="[a-z][a-z0-9]{1,29}"
+                autoCapitalize="none"
+                spellCheck={false}
+                placeholder={appShortcuts.odoo.placeholder}
+                className="w-40 rounded-lg border border-border bg-transparent px-2 py-1"
+              />
+              <span className="text-muted">{appShortcuts.odoo.domain}</span>
+              <button type="submit" className="rounded-lg border border-border px-3 py-1 hover:border-accent/40">
+                {appShortcuts.odoo.submit}
+              </button>
+            </div>
+            <span className="text-sm text-muted">{appShortcuts.odoo.note}</span>
+          </form>
         </div>
       </Section>
 

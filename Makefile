@@ -24,7 +24,11 @@ test: build   ## smoke test: run the image, every page must answer 200
 	for p in / /produk /produk/insight /produk/odoo /produk/agent /layanan /tentang /kepatuhan /kontak /kontak/terkirim /sitemap.xml /robots.txt; do \
 		code=$$(docker exec $$id node -e "fetch('http://127.0.0.1:3000$$p').then(r=>console.log(r.status))"); \
 		echo "$$p $$code"; [ "$$code" = 200 ]; \
-	done
+	done; \
+	r=$$(docker exec $$id node -e "fetch('http://127.0.0.1:3000/buka-odoo?slug=demo',{redirect:'manual'}).then(r=>console.log(r.status,r.headers.get('location')))"); \
+	echo "/buka-odoo?slug=demo $$r"; [ "$$r" = "303 https://demo.athera-digital.com/web/login" ]; \
+	r=$$(docker exec $$id node -e "fetch('http://127.0.0.1:3000/buka-odoo?slug=evil.com%2F',{redirect:'manual'}).then(r=>console.log(r.status))"); \
+	echo "/buka-odoo?slug=evil.com/ $$r"; [ "$$r" = 400 ]
 
 build:   ## build the production image
 	docker build -t $(IMAGE):$(TAG) .
