@@ -8,7 +8,7 @@
  * jangan membulatkannya ke atas.
  */
 
-export type ProductSlug = "insight" | "odoo" | "agent";
+export type ProductSlug = "insight" | "odoo" | "agent" | "analytics";
 
 export type Product = {
   slug: ProductSlug;
@@ -343,6 +343,112 @@ export const products: Product[] = [
         { text: '  "sql": null,', tone: "warn" },
         { text: '  "dieksekusi_oleh": "Odoo, di bawah hak akses penanya"', tone: "ok" },
         { text: "}", tone: "muted" },
+      ],
+    },
+  },
+  {
+    slug: "analytics",
+    index: "04",
+    name: "ATHERA Analytics",
+    status: "Pratinjau terbatas",
+    tagline: "Analitik audit yang jejaknya bisa diperiksa ulang oleh reviewer.",
+    summary:
+      "Analytics menerima data klien audit — buku besar, neraca saldo, piutang, utang, aset tetap — lewat template terpandu atau berkas mentah, menyimpannya hanya-baca beserta sidik jarinya, lalu menjalankan pengujian audit di latar belakang. Hasilnya keluar sebagai kertas kerja Excel yang siap direview, dengan sign-off yang terikat pada keadaan data saat ditandatangani.",
+    highlights: [
+      "Data sumber hanya-baca: diuji di salinannya, tidak pernah diubah.",
+      "23 pengujian audit, dari Benford sampai uji jurnal SA 240.",
+      "Sign-off menjadi basi sendiri begitu data di baliknya berubah.",
+    ],
+    capabilities: [
+      {
+        title: "Uji jurnal mengikuti KKP yang dipakai sehari-hari",
+        body: "Keseimbangan debit-kredit, saldo berjalan, roll-forward neraca saldo, pasangan akun lawan yang tidak lazim, dan penyaringan risiko K1–K11 per baris jurnal. Kriteria yang kolom sumbernya kosong dilaporkan tidak bisa diuji, bukan diam-diam lolos.",
+      },
+      {
+        title: "Pengujian inti setara alat audit analitik",
+        body: "Duplikat persis dan mirip, Benford, nomor urut yang hilang, umur saldo, stratifikasi, outlier, ringkasan, pencocokan antar dataset, serta sampel acak dan MUS. Pengujian menolak jalan bila template tidak punya kolom yang dibutuhkannya.",
+      },
+      {
+        title: "Siklus piutang, utang, dan aset tetap",
+        body: "Penerimaan setelah tanggal neraca, sampel konfirmasi, pencarian utang yang tidak tercatat, hitung ulang penyusutan garis lurus, dan roll-forward perolehan-pelepasan aset. Metode saldo menurun disebutkan belum dihitung ulang, bukan dianggap cocok.",
+      },
+      {
+        title: "Integritas dari unggahan sampai bukti",
+        body: "Setiap unggahan menyimpan SHA-256 berkas asli dan dataset hasil olahannya. Bukti audit disimpan sekali tulis berdasarkan isinya, dan setiap unduhan di-hash ulang — berkas yang berubah ditolak, bukan disajikan.",
+      },
+      {
+        title: "Kertas kerja dengan riwayat lengkap",
+        body: "Memo, temuan, tick mark, referensi silang, dan materialitas disimpan sebagai versi baru, tidak pernah ditimpa. Sign-off menyimpan hash keadaan kertas kerja; perubahan sesudahnya membuat sign-off itu ditandai basi.",
+      },
+      {
+        title: "Kerahasiaan per penugasan",
+        body: "Peran staf, senior, manajer, dan partner. Pengguna hanya melihat penugasan tempat ia menjadi anggota; penugasan lain menjawab tidak ditemukan, sehingga keberadaannya pun tidak terungkap.",
+      },
+    ],
+    pipeline: [
+      { label: "Unggah", caption: "Template, berkas, atau API" },
+      { label: "Pemetaan", caption: "Kolom ke template baku" },
+      { label: "Validasi", caption: "Aturan per template" },
+      { label: "Simpan", caption: "Hanya-baca, ber-hash" },
+      { label: "Uji", caption: "Berjalan di latar belakang" },
+      { label: "KKP", caption: "Excel siap direview" },
+    ],
+    evidence: [
+      {
+        value: "23",
+        label: "Pengujian audit",
+        note: "Pengujian inti, uji jurnal, serta siklus piutang, utang, dan aset tetap — masing-masing fungsi murni yang terdaftar di mesin pengujian.",
+      },
+      {
+        value: "353",
+        label: "Uji otomatis mesin",
+        note: "Uji unit mesin pengujian yang lulus di setiap perubahan, ditambah uji integrasi API terhadap PostgreSQL sungguhan.",
+      },
+      {
+        value: "0",
+        label: "Hak ubah data sumber",
+        note: "Peran database aplikasi bisa menambah baris data mentah tetapi tidak punya hak UPDATE maupun DELETE atasnya.",
+      },
+      {
+        value: "SHA-256",
+        label: "Sidik jari tiap unggahan",
+        note: "Berkas asli dan dataset hasil olahan sama-sama di-hash, sehingga angka di kertas kerja bisa dilacak ke berkas yang diterima.",
+      },
+    ],
+    forWho: [
+      "Kantor akuntan publik yang uji jurnalnya masih disusun manual di spreadsheet.",
+      "Tim audit internal yang butuh pengujian berulang atas data ERP atau ekspor akuntansi.",
+      "Reviewer dan partner yang perlu tahu persis data mana yang ditandatangani.",
+    ],
+    limits: [
+      "Masih pratinjau terbatas. Kami menyalakannya per kantor, dengan pendampingan, bukan sebagai layanan swalayan.",
+      "Siklus persediaan dan rekonsiliasi register aset ke neraca saldo belum tersedia. Kami menyebutnya belum ada, bukan menutupinya dengan angka kosong.",
+      "Ia membantu menyusun bukti dan menyaring risiko. Pertimbangan profesional dan opini tetap milik auditor.",
+    ],
+    faq: [
+      {
+        q: "Apakah data klien kami bisa terubah selama pengujian?",
+        a: "Tidak. Data mentah disimpan hanya-tambah dan peran database aplikasi memang tidak memiliki hak ubah atau hapus. Semua pengujian berjalan pada salinan.",
+      },
+      {
+        q: "Bisakah hasilnya dibawa ke kertas kerja yang sudah kami pakai?",
+        a: "Bisa. Hasil diekspor ke Excel mengikuti susunan KKP Uji Jurnal dan lead sheet, lengkap dengan tick mark, referensi silang, dan daftar bukti beserta hash-nya.",
+      },
+      {
+        q: "Bagaimana kalau data berubah setelah reviewer menandatangani?",
+        a: "Sign-off menyimpan hash keadaan kertas kerja dan run terakhir. Begitu ada perubahan, sign-off itu ditandai basi, sehingga reviewer tahu harus melihat ulang.",
+      },
+    ],
+    terminal: {
+      title: "run uji jurnal — ringkasan",
+      lines: [
+        { text: "$ audit run je_balance je_risk_screening tb_rollforward", tone: "accent" },
+        { text: "sha256 berkas asli ...... tercatat", tone: "muted" },
+        { text: "data mentah ............. hanya-baca", tone: "muted" },
+        { text: "je_balance        : debit = kredit", tone: "ok" },
+        { text: "tb_rollforward    : saldo awal + mutasi = saldo akhir", tone: "ok" },
+        { text: "je_risk_screening : K1, K3, K8 tidak bisa diuji (kolom kosong)", tone: "warn" },
+        { text: "hasil: KKP siap direview", tone: "ok" },
       ],
     },
   },

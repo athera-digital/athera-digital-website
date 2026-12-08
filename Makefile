@@ -21,7 +21,7 @@ lint: setup   ## eslint (typecheck runs in next build)
 test: build   ## smoke test: run the image, every page must answer 200
 	@set -e; id=$$(docker run -d --rm $(IMAGE):$(TAG)); trap 'docker stop $$id >/dev/null' EXIT; \
 	for i in $$(seq 30); do [ "$$(docker inspect -f '{{.State.Health.Status}}' $$id)" = healthy ] && break; sleep 2; done; \
-	for p in / /produk /produk/insight /produk/odoo /produk/agent /layanan /tentang /kepatuhan /kontak /kontak/terkirim /sitemap.xml /robots.txt /icon.png /apple-icon.png /favicon.ico /brand/athera-mark-192.webp /brand/athera-wordmark-480.webp; do \
+	for p in / /produk /produk/insight /produk/odoo /produk/agent /produk/analytics /layanan /tentang /kepatuhan /kontak /kontak/terkirim /sitemap.xml /robots.txt /icon.png /apple-icon.png /favicon.ico /brand/athera-mark-192.webp /brand/athera-wordmark-480.webp; do \
 		code=$$(docker exec $$id node -e "fetch('http://127.0.0.1:3000$$p').then(r=>console.log(r.status))"); \
 		echo "$$p $$code"; [ "$$code" = 200 ]; \
 	done; \
