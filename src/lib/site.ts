@@ -287,8 +287,15 @@ export const appShortcuts = {
   title: "Sudah menjadi klien? Langsung buka produk Anda",
   items: [
     { label: "Buka Insight", href: "https://insight.athera-digital.com", note: "Dasbor & analitik" },
-    { label: "Buka Odoo", href: "https://odoo.athera-digital.com", note: "ERP Anda" },
   ],
+  // Every client has its own Odoo at <slug>.athera-digital.com; /buka-odoo redirects there.
+  odoo: {
+    label: "Buka Odoo",
+    note: "ERP Anda",
+    placeholder: "alamat-perusahaan",
+    domain: ".athera-digital.com",
+    submit: "Buka",
+  },
 };
 
 export const finalCta = {
