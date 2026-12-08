@@ -13,22 +13,51 @@
 :root {
   color-scheme: dark;
 
-  --background: #05070a;
-  --surface: #090d13;
-  --surface-raised: #0c121a;
-  --foreground: #e7eef7;
-  --muted: #8a97a8;
-  --border: #1a2430;
-  --border-strong: #26333f;
+  /* Palet diambil dari logo Athera: latar navy, gradien magenta → violet →
+     biru → cyan → aqua. Teks aksen memakai versi yang lebih terang agar
+     kontrasnya lolos WCAG AA di atas navy. */
+  --background: #06071a;
+  --surface: #0c0e2c;
+  --surface-raised: #13163d;
+  --foreground: #eceefe;
+  --muted: #9aa0c8;
+  --border: #22265a;
+  --border-strong: #2f3474;
 
-  --accent: #2dd4bf;
-  --accent-2: #38bdf8;
-  --accent-3: #818cf8;
-  --accent-soft: #0c2b28;
-  --accent-contrast: #04211e;
+  --accent: #a685ff;
+  --accent-2: #4fe3fd;
+  --accent-3: #f45fd2;
+  --accent-4: #3cf3d9;
+  --accent-soft: #1f1850;
+  --accent-contrast: #ffffff;
+
+  --brand-magenta: #f327c5;
+  --brand-violet: #894ffe;
+  --brand-blue: #4588fe;
+  --brand-cyan: #22dcfd;
+  --brand-aqua: #19f5d6;
+  --brand-gradient: linear-gradient(100deg, var(--brand-magenta), var(--brand-violet) 35%, var(--brand-blue) 65%, var(--brand-cyan) 85%, var(--brand-aqua));
 
   --ok: #4ade80;
   --warn: #fbbf24;
+
+  /* Clay: permukaan "tanah liat" — bayangan luar yang lembut, sorot di sisi
+     atas, dan bayangan dalam di sisi bawah sehingga benda tampak menggembung. */
+  --clay-bg: linear-gradient(150deg, #191c4b 0%, #11143a 55%, #0d0f30 100%);
+  --clay-shadow:
+    0 22px 44px -18px rgb(1 2 12 / 0.85),
+    0 8px 18px -10px rgb(1 2 12 / 0.6),
+    inset 0 1.5px 1px rgb(255 255 255 / 0.1),
+    inset 3px 3px 10px rgb(255 255 255 / 0.03),
+    inset -6px -10px 22px rgb(3 4 20 / 0.6);
+  --clay-shadow-hover:
+    0 34px 60px -22px rgb(1 2 12 / 0.9),
+    0 18px 44px -20px rgb(137 79 254 / 0.45),
+    inset 0 1.5px 1px rgb(255 255 255 / 0.14),
+    inset 3px 3px 10px rgb(255 255 255 / 0.04),
+    inset -6px -10px 22px rgb(3 4 20 / 0.55);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @theme inline {
@@ -42,6 +71,7 @@
   --color-accent: var(--accent);
   --color-accent-2: var(--accent-2);
   --color-accent-3: var(--accent-3);
+  --color-accent-4: var(--accent-4);
   --color-accent-soft: var(--accent-soft);
   --color-accent-contrast: var(--accent-contrast);
   --color-ok: var(--ok);
@@ -51,12 +81,22 @@
 }
 
 body {
-  background: var(--background);
+  background:
+    radial-gradient(60rem 40rem at 85% -10%, rgb(137 79 254 / 0.12), transparent 60%),
+    radial-gradient(50rem 36rem at -10% 30%, rgb(243 39 197 / 0.07), transparent 60%),
+    radial-gradient(50rem 36rem at 110% 80%, rgb(34 220 253 / 0.06), transparent 60%),
+    var(--background);
+  background-attachment: fixed;
   color: var(--foreground);
 }
 
 html {
   scroll-behavior: smooth;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--brand-violet);
 }
 
 ::selection {
@@ -213,6 +253,229 @@ html {
   }
 }
 
+@keyframes ath-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -18px, 0) rotate(4deg);
+  }
+}
+
+@keyframes ath-gradient {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes ath-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ==========================================================================
+   Claymorphism
+
+   .clay        panel/kartu menggembung (dipakai Card, CTA, formulir, ubin)
+   .clay-hover  kartu yang terangkat + berpendar ungu saat disentuh kursor
+   .clay-inset  sumur cekung untuk input
+   .btn-clay    tombol utama: gradien logo, mengembang saat hover, mengempis
+                saat ditekan
+   .btn-soft    tombol kedua: clay netral
+   .text-brand  teks bergradien logo
+   .clay-orb    bola clay dekoratif seperti "kepala" pada logo
+   ========================================================================== */
+
+/* Di layer components supaya utilitas Tailwind (hidden, w-full, px-*) tetap
+   bisa menimpanya. */
+@layer components {
+  .clay {
+    background: var(--clay-bg);
+    box-shadow: var(--clay-shadow);
+    border: 1px solid rgb(255 255 255 / 0.05);
+  }
+
+  .clay-hover {
+    transition:
+      transform 0.5s var(--ease-out),
+      box-shadow 0.5s var(--ease-out),
+      border-color 0.5s var(--ease-out);
+  }
+
+  .clay-hover:hover,
+  .clay-hover:focus-within {
+    transform: translateY(-6px);
+    box-shadow: var(--clay-shadow-hover);
+    border-color: rgb(166 133 255 / 0.28);
+  }
+
+  .clay-inset {
+    background: #090a24;
+    border: 1px solid rgb(255 255 255 / 0.04);
+    box-shadow:
+      inset 3px 4px 10px rgb(0 0 0 / 0.65),
+      inset -2px -2px 6px rgb(255 255 255 / 0.04);
+    transition:
+      box-shadow 0.25s ease,
+      border-color 0.25s ease;
+  }
+
+  .clay-inset:focus {
+    outline: none;
+    border-color: rgb(166 133 255 / 0.6);
+    box-shadow:
+      inset 3px 4px 10px rgb(0 0 0 / 0.65),
+      0 0 0 4px rgb(137 79 254 / 0.22);
+  }
+
+  .btn-clay,
+  .btn-soft {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    overflow: hidden;
+    border-radius: 9999px;
+    padding: 0.875rem 1.75rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    transition:
+      transform 0.35s var(--ease-spring),
+      box-shadow 0.35s var(--ease-out),
+      background-position 0.8s var(--ease-out),
+      color 0.25s ease;
+    will-change: transform;
+  }
+
+  .btn-clay {
+    color: #fff;
+    text-shadow: 0 1px 2px rgb(20 6 60 / 0.55);
+    background: linear-gradient(110deg, #d61fae 0%, #7a3ff5 40%, #3a6ff0 75%, #1fb8e0 100%);
+    background-size: 220% 100%;
+    background-position: 0% 50%;
+    box-shadow:
+      0 14px 28px -12px rgb(137 79 254 / 0.75),
+      0 6px 12px -6px rgb(214 31 174 / 0.5),
+      inset 0 2px 2px rgb(255 255 255 / 0.45),
+      inset 0 -5px 10px rgb(28 8 90 / 0.45);
+  }
+
+  .btn-clay:hover {
+    background-position: 70% 50%;
+    transform: translateY(-3px) scale(1.03);
+    box-shadow:
+      0 22px 38px -14px rgb(137 79 254 / 0.85),
+      0 10px 22px -10px rgb(34 220 253 / 0.5),
+      inset 0 2px 2px rgb(255 255 255 / 0.5),
+      inset 0 -5px 10px rgb(28 8 90 / 0.4);
+  }
+
+  .btn-clay:active,
+  .btn-soft:active {
+    transform: translateY(1px) scale(0.96);
+    transition-duration: 0.1s;
+  }
+
+  .btn-clay:active {
+    box-shadow:
+      0 6px 12px -8px rgb(137 79 254 / 0.7),
+      inset 0 3px 8px rgb(28 8 90 / 0.55);
+  }
+
+  /* Kilau yang menyapu tombol saat hover. */
+  .btn-clay::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(100deg, transparent 25%, rgb(255 255 255 / 0.35) 50%, transparent 75%);
+    transform: translateX(-120%);
+    pointer-events: none;
+  }
+
+  .btn-clay:hover::after {
+    animation: ath-sheen 0.9s var(--ease-out);
+  }
+
+  .btn-soft {
+    color: var(--foreground);
+    background: var(--clay-bg);
+    border: 1px solid rgb(255 255 255 / 0.06);
+    box-shadow:
+      0 12px 24px -14px rgb(1 2 12 / 0.9),
+      inset 0 1.5px 1px rgb(255 255 255 / 0.12),
+      inset -3px -5px 10px rgb(3 4 20 / 0.55);
+  }
+
+  .btn-soft:hover {
+    color: var(--accent);
+    transform: translateY(-3px);
+    box-shadow:
+      0 18px 30px -14px rgb(1 2 12 / 0.95),
+      0 10px 24px -14px rgb(137 79 254 / 0.5),
+      inset 0 1.5px 1px rgb(255 255 255 / 0.16),
+      inset -3px -5px 10px rgb(3 4 20 / 0.5);
+  }
+
+  .btn-clay:focus-visible,
+  .btn-soft:focus-visible {
+    outline: 2px solid var(--accent-2);
+    outline-offset: 3px;
+  }
+
+  .btn-sm {
+    padding: 0.6rem 1.25rem;
+  }
+
+  .text-brand {
+    background: var(--brand-gradient);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: ath-gradient 10s ease-in-out infinite;
+  }
+
+  .clay-orb {
+    border-radius: 9999px;
+    box-shadow:
+      inset -10px -14px 24px rgb(0 0 0 / 0.35),
+      inset 8px 10px 18px rgb(255 255 255 / 0.45),
+      0 24px 40px -14px rgb(0 0 0 / 0.7);
+    animation: ath-float 9s ease-in-out infinite;
+  }
+
+  .clay-chip {
+    border-radius: 9999px;
+    background: rgb(255 255 255 / 0.04);
+    box-shadow:
+      inset 0 1px 1px rgb(255 255 255 / 0.1),
+      inset -2px -3px 6px rgb(0 0 0 / 0.35);
+  }
+
+  .ath-float {
+    animation: ath-float 8s ease-in-out infinite;
+  }
+
+  .ath-pop {
+    animation: ath-pop 0.9s var(--ease-out) both;
+  }
+}
+
 /* Kisi latar. Dipakai sebagai lapisan dekoratif, selalu aria-hidden. */
 .ath-grid {
   background-image:
@@ -342,6 +605,11 @@ html {
   .ath-flow,
   .ath-packet,
   .ath-rise,
+  .ath-float,
+  .ath-pop,
+  .clay-orb,
+  .text-brand,
+  .btn-clay:hover::after,
   .ath-sheen:hover::after {
     animation: none !important;
   }
@@ -353,5 +621,20 @@ html {
   .ath-reveal {
     animation: none !important;
     opacity: 1;
+  }
+
+  .clay-hover,
+  .btn-clay,
+  .btn-soft {
+    transition: none;
+  }
+
+  .clay-hover:hover,
+  .clay-hover:focus-within,
+  .btn-clay:hover,
+  .btn-soft:hover,
+  .btn-clay:active,
+  .btn-soft:active {
+    transform: none;
   }
 }

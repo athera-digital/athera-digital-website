@@ -23,8 +23,11 @@ export function Section({
 
 export function Eyebrow({ children }: { children: ReactNode }) {
   return (
-    <p className="flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.2em] text-accent">
-      <span aria-hidden="true" className="inline-block h-px w-6 bg-accent/60" />
+    <p className="clay-chip inline-flex items-center gap-2.5 px-3.5 py-1.5 font-mono text-[0.7rem] uppercase tracking-[0.2em] text-accent">
+      <span
+        aria-hidden="true"
+        className="inline-block size-2 rounded-full bg-[image:var(--brand-gradient)] shadow-[0_0_10px_rgb(137_79_254/0.8)]"
+      />
       {children}
     </p>
   );
@@ -62,7 +65,7 @@ export function SectionHeading({
   );
 }
 
-/** Kartu dengan garis tepi yang menyala saat disentuh kursor. */
+/** Kartu clay: terangkat dan berpendar ungu saat disentuh kursor atau difokus. */
 export function Card({
   children,
   className = "",
@@ -74,7 +77,7 @@ export function Card({
 }) {
   return (
     <Tag
-      className={`ath-sheen group relative overflow-hidden rounded-2xl border border-border bg-surface-raised transition-colors duration-300 hover:border-accent/40 ${className}`}
+      className={`ath-sheen clay clay-hover group relative overflow-hidden rounded-[1.75rem] ${className}`}
     >
       {children}
     </Tag>

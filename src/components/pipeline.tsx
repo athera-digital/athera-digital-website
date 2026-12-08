@@ -25,7 +25,7 @@ export function Pipeline({
           style={{ animationDelay: `${i * 60}ms` }}
         >
           <div className="flex items-start gap-3 lg:block">
-            <span className="relative z-10 mt-0.5 grid size-10 shrink-0 place-items-center rounded-xl border border-border-strong bg-surface-raised font-mono text-xs text-accent lg:mt-0">
+            <span className="relative z-10 mt-0.5 grid size-10 shrink-0 place-items-center clay rounded-2xl font-mono text-xs text-accent lg:mt-0">
               {String(i + 1).padStart(2, "0")}
               <span
                 aria-hidden="true"

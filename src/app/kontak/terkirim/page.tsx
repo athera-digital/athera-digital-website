@@ -28,13 +28,13 @@ export default function TerkirimPage() {
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <Link
               href="/produk"
-              className="ath-sheen overflow-hidden rounded-full bg-accent px-7 py-3.5 text-center text-sm font-medium text-accent-contrast transition-opacity hover:opacity-90"
+              className="btn-clay"
             >
               Sambil menunggu, lihat produk
             </Link>
             <a
               href={`mailto:${company.email}`}
-              className="rounded-full border border-border px-7 py-3.5 text-center text-sm font-medium transition-colors hover:border-accent/50 hover:text-accent"
+              className="btn-soft"
             >
               Ada yang ingin ditambahkan? {company.email}
             </a>

@@ -46,13 +46,13 @@ export default async function KontakPage(props: PageProps<"/kontak">) {
             <div className="mt-10 flex flex-col gap-3 sm:flex-row">
               <a
                 href="#daftar"
-                className="ath-sheen overflow-hidden rounded-full bg-accent px-7 py-3.5 text-center text-sm font-medium text-accent-contrast transition-opacity hover:opacity-90"
+                className="btn-clay"
               >
                 Isi formulir pendaftaran
               </a>
               <a
                 href={`mailto:${company.email}?subject=${encodeURIComponent("Konsultasi sistem — dari website")}`}
-                className="rounded-full border border-border px-7 py-3.5 text-center text-sm font-medium transition-colors hover:border-accent/50 hover:text-accent"
+                className="btn-soft"
               >
                 Kirim email biasa
               </a>
