@@ -65,7 +65,7 @@ export default function TerkirimPage() {
         <h2 className="ath-reveal text-sm font-semibold uppercase tracking-wider text-muted">
           Bacaan sambil menunggu
         </h2>
-        <ul className="mt-8 grid gap-6 md:grid-cols-3">
+        <ul className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           {products.map((product) => (
             <Card key={product.slug} as="li" className="ath-reveal p-6">
               <p className="font-mono text-xs tracking-[0.2em] text-accent">{product.index}</p>

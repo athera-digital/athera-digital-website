@@ -102,12 +102,12 @@ export default function Home() {
       {/* Produk */}
       <Section id="produk">
         <SectionHeading
-          eyebrow="Tiga produk"
-          title="Satu platform, dipakai dari tiga arah berbeda"
-          description="Ketiganya berdiri di atas data yang sama dan aturan akses yang sama. Anda bisa mulai dari satu, dan menambah yang lain tanpa memindahkan data lagi."
+          eyebrow="Empat produk"
+          title="Satu platform, dipakai dari empat arah berbeda"
+          description="Insight, ERP, dan Agent berdiri di atas data dan aturan akses yang sama; Analytics menguji angka itu untuk auditor. Anda bisa mulai dari satu, dan menambah yang lain tanpa memindahkan data lagi."
         />
 
-        <ul className="mt-14 grid gap-6 lg:grid-cols-3">
+        <ul className="mt-14 grid gap-6 md:grid-cols-2">
           {products.map((product) => (
             <ProductCard key={product.slug} product={product} />
           ))}

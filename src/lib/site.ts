@@ -271,6 +271,7 @@ export const registration = {
     "ATHERA ERP (Odoo)",
     "ATHERA Insight (dasbor & analitik)",
     "ATHERA Agent (pratinjau terbatas)",
+    "ATHERA Analytics (analitik audit, pratinjau terbatas)",
     "Audit sistem yang sudah ada",
   ],
   sizes: ["1-10 orang", "11-50 orang", "51-200 orang", "Lebih dari 200 orang"],
@@ -288,6 +289,7 @@ export const appShortcuts = {
   title: "Sudah menjadi klien? Langsung buka produk Anda",
   items: [
     { label: "Buka Insight", href: "https://insight.athera-digital.com", note: "Dasbor & analitik" },
+    { label: "Buka Analytics", href: "https://analytics.athera-digital.com", note: "Analitik audit" },
   ],
   // Every client has its own Odoo at <slug>.athera-digital.com; /buka-odoo redirects there.
   odoo: {

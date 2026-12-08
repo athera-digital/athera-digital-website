@@ -11,7 +11,7 @@ import { stack } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Produk",
   description:
-    "ATHERA Insight, ATHERA ERP, dan ATHERA Agent: tiga produk di atas satu platform data, berjalan di server Anda sendiri.",
+    "ATHERA Insight, ATHERA ERP, ATHERA Agent, dan ATHERA Analytics: empat produk untuk data perusahaan dan auditornya, berjalan di server Anda sendiri.",
   alternates: { canonical: "/produk" },
 };
 
@@ -22,19 +22,20 @@ const comparison = [
       "Bagaimana angkanya bergerak?",
       "Bagaimana transaksinya dicatat?",
       "Berapa angkanya, sekarang juga?",
+      "Bisakah angkanya diaudit?",
     ],
   },
   {
     label: "Dipakai oleh",
-    values: ["Manajemen dan analis", "Seluruh tim operasional", "Siapa pun yang bertanya"],
+    values: ["Manajemen dan analis", "Seluruh tim operasional", "Siapa pun yang bertanya", "Auditor eksternal dan internal"],
   },
   {
     label: "Letak data",
-    values: ["Gudang data terpisah", "Database ERP", "Tidak menyimpan apa pun"],
+    values: ["Gudang data terpisah", "Database ERP", "Tidak menyimpan apa pun", "Salinan hanya-baca, ber-hash"],
   },
   {
     label: "Status",
-    values: ["Produksi", "Produksi", "Pratinjau terbatas"],
+    values: ["Produksi", "Produksi", "Pratinjau terbatas", "Pratinjau terbatas"],
   },
 ];
 
@@ -46,13 +47,14 @@ export default function ProdukPage() {
         <div className="mx-auto w-full max-w-6xl px-6 py-20 sm:py-28">
           <Eyebrow>Produk</Eyebrow>
           <h1 className="mt-6 max-w-3xl text-4xl font-semibold leading-[1.1] tracking-tight text-balance sm:text-5xl">
-            Tiga produk, satu sumber kebenaran
+            Empat produk, satu sumber kebenaran
           </h1>
           <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
             Insight menjawab pertanyaan tentang angka, ERP mencatat transaksinya,
-            dan Agent membuat keduanya bisa ditanya dengan bahasa biasa. Ketiganya
-            memakai data dan aturan akses yang sama, sehingga menambah satu produk
-            tidak berarti memindahkan data lagi.
+            Agent membuat keduanya bisa ditanya dengan bahasa biasa, dan Analytics
+            menguji angka itu untuk auditor. Ketiganya yang pertama memakai data dan
+            aturan akses yang sama, sehingga menambah satu produk tidak berarti
+            memindahkan data lagi.
           </p>
 
           <div className="mt-10">
@@ -62,7 +64,7 @@ export default function ProdukPage() {
       </section>
 
       <Section>
-        <ul className="grid gap-6 lg:grid-cols-3">
+        <ul className="grid gap-6 md:grid-cols-2">
           {products.map((product) => (
             <ProductCard key={product.slug} product={product} />
           ))}
@@ -79,7 +81,7 @@ export default function ProdukPage() {
         <div className="ath-reveal mt-12 overflow-x-auto rounded-2xl border border-border">
           <table className="w-full min-w-[42rem] border-collapse text-left text-sm">
             <caption className="sr-only">
-              Perbandingan ATHERA Insight, ATHERA ERP, dan ATHERA Agent
+              Perbandingan ATHERA Insight, ATHERA ERP, ATHERA Agent, dan ATHERA Analytics
             </caption>
             <thead>
               <tr className="border-b border-border bg-surface">
