@@ -147,7 +147,7 @@ export const products: Product[] = [
     status: "Produksi",
     tagline: "Odoo yang mengikuti proses Anda, dan tetap dirawat setelah go-live.",
     summary:
-      "Implementasi Odoo 19 dari pemetaan proses sampai serah terima, modul khusus untuk alur kerja yang tidak muat di modul standar, dan perawatan berkelanjutan sesudahnya. Sistem yang tidak dirawat akan ditinggalkan penggunanya, dan itu bagian termahal dari sebuah proyek ERP.",
+      "Implementasi Odoo 20 dari pemetaan proses sampai serah terima, modul khusus untuk alur kerja yang tidak muat di modul standar, dan perawatan berkelanjutan sesudahnya. Sistem yang tidak dirawat akan ditinggalkan penggunanya, dan itu bagian termahal dari sebuah proyek ERP.",
     highlights: [
       "Pemetaan proses lebih dulu, konfigurasi belakangan.",
       "Modul khusus saat proses Anda memang tidak standar.",
