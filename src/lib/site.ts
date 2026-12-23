@@ -53,7 +53,7 @@ export const proof = {
 
 export const stack = [
   "Odoo 20",
-  "PostgreSQL 16",
+  "PostgreSQL 17",
   "Logical replication",
   "dbt",
   "Next.js",
