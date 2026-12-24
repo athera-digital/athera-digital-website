@@ -4,6 +4,7 @@
 Containerised and wired to the Athera platform (athera-infra Phase 9): Dockerfile, Makefile contract, CI, deploy, VPS runtime.
 
 ## Open
+- ✅ 2026-12-24 **Viewer-safe marketing PDFs** — owner saw colour blocks over text (gradient text / blur / mask drawn as boxes outside Chrome). PR #30 merged, tag `v0.3.4` deployed (run 51473575571, owner approved, 1st attempt ok). `website-web-1` healthy on `:v0.3.4`; live sha256 of all 4 `/unduh/*.pdf` = local renders, 200 `application/pdf`; renders checked with Poppler + MuPDF: no boxes.
 - ✅ 2026-12-24 **Detailed product knowledge (16 pages, screenshots)** — PR #28 merged, tag `v0.3.3` deployed (run 51470815533, owner approved, 1st attempt ok). `website-web-1` healthy on `:v0.3.3`; live `curl -4` `/unduh/product-knowledge.pdf` → 200 `application/pdf` 7,921,198 bytes (= local render); other 3 PDFs 200; `/` 200.
 - ✅ 2026-12-24 **Marketing PDFs at `/unduh/`** — PR #26 merged, tag `v0.3.2` deployed (run 51459762580; attempt 1 SSH timeout from the runner, rerun ok, owner approved both). `website-web-1` healthy on `:v0.3.2`; live `curl -4` `/unduh/product-knowledge.pdf`, `kartu-nama.pdf`, `kop-surat.pdf`, `kop-surat-kosong.pdf` → 200 `application/pdf`; `/` → 200.
 - ✅ 2026-12-24 **Copy fix: Odoo 20 + PostgreSQL 17** — PR #24 merged, tag `v0.3.1` deployed (run 51456998967, owner approved). `website-web-1` healthy on `:v0.3.1`; `curl -4 -sI /` → 200; live `/` and `/produk/odoo` show "Odoo 20" (0 × "Odoo 19"), `/` shows "PostgreSQL 17".
