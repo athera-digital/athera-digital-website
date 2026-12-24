@@ -4,6 +4,7 @@
 Containerised and wired to the Athera platform (athera-infra Phase 9): Dockerfile, Makefile contract, CI, deploy, VPS runtime.
 
 ## Open
+- ✅ 2026-12-24 **Detailed product knowledge (16 pages, screenshots)** — PR #28 merged, tag `v0.3.3` deployed (run 51470815533, owner approved, 1st attempt ok). `website-web-1` healthy on `:v0.3.3`; live `curl -4` `/unduh/product-knowledge.pdf` → 200 `application/pdf` 7,921,198 bytes (= local render); other 3 PDFs 200; `/` 200.
 - ✅ 2026-12-24 **Marketing PDFs at `/unduh/`** — PR #26 merged, tag `v0.3.2` deployed (run 51459762580; attempt 1 SSH timeout from the runner, rerun ok, owner approved both). `website-web-1` healthy on `:v0.3.2`; live `curl -4` `/unduh/product-knowledge.pdf`, `kartu-nama.pdf`, `kop-surat.pdf`, `kop-surat-kosong.pdf` → 200 `application/pdf`; `/` → 200.
 - ✅ 2026-12-24 **Copy fix: Odoo 20 + PostgreSQL 17** — PR #24 merged, tag `v0.3.1` deployed (run 51456998967, owner approved). `website-web-1` healthy on `:v0.3.1`; `curl -4 -sI /` → 200; live `/` and `/produk/odoo` show "Odoo 20" (0 × "Odoo 19"), `/` shows "PostgreSQL 17".
 - ✅ 2026-12-08 **Product 04: ATHERA Analytics** — PR #20 merged, tag `v0.3.0` deployed (run 48076167004, owner approved). Live `curl -4`: `/`, `/produk`, `/produk/analytics` → 200; home has "Empat produk" + "Buka Analytics"; https://analytics.athera-digital.com/login → 200. Status shown: "Pratinjau terbatas".
