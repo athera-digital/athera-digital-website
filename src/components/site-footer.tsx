@@ -72,6 +72,16 @@ export function SiteFooter() {
                     {company.email}
                   </a>
                 </li>
+                <li>
+                  <a
+                    href={company.instagram.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-muted transition-colors hover:text-foreground"
+                  >
+                    Instagram {company.instagram.handle}
+                  </a>
+                </li>
                 {company.phone ? (
                   <li className="text-muted">{company.phone}</li>
                 ) : null}
@@ -83,9 +93,21 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <p className="mt-12 border-t border-border pt-6 text-xs text-muted">
-          &copy; {year} {company.name}. Seluruh hak cipta dilindungi.
-        </p>
+        <div className="mt-12 flex flex-col gap-3 border-t border-border pt-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
+          <p>&copy; {year} {company.legalName}. Seluruh hak cipta dilindungi.</p>
+          <ul className="flex gap-5">
+            <li>
+              <Link href="/privasi" className="transition-colors hover:text-foreground">
+                Kebijakan Privasi
+              </Link>
+            </li>
+            <li>
+              <Link href="/syarat" className="transition-colors hover:text-foreground">
+                Syarat Layanan
+              </Link>
+            </li>
+          </ul>
+        </div>
       </div>
     </footer>
   );
