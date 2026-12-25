@@ -9,6 +9,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/",
     ...nav.map((item) => item.href),
     ...products.map((product) => `/produk/${product.slug}`),
+    "/privasi",
+    "/syarat",
   ];
 
   return routes.map((route) => ({

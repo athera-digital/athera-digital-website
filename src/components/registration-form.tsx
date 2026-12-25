@@ -1,4 +1,5 @@
 import { daftar, type FormFeedback } from "@/app/kontak/actions";
+import Link from "next/link";
 import { company, registration } from "@/lib/site";
 
 const fieldClass =
@@ -213,7 +214,11 @@ export function RegistrationForm({ feedback }: { feedback?: FormFeedback }) {
           <span>{registration.consent}</span>
         </label>
         <p className="mt-3 pl-7 text-xs leading-relaxed text-muted">
-          {registration.consentNote}
+          {registration.consentNote}{" "}
+          <Link href="/privasi" className="text-accent underline-offset-4 hover:underline">
+            Baca Kebijakan Privasi
+          </Link>
+          .
         </p>
       </div>
 
